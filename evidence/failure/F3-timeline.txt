@@ -1,0 +1,69 @@
+2026-11-19T20:30:58Z  F3 START  notifier role=dso303-exam-namgyelw-app-NotifierFunctionRole-82dDm4WaCAXh
+2026-11-19T20:30:58Z  EXPECTED: uploads still succeed (file in S3, UPLOAD# record in DynamoDB), so students lose nothing (RPO 0). Each email fails 3 times (90 s apart) and the message moves to the DLQ (kept 14 days). After the fix, a DLQ redrive delivers all 3 emails within about a minute. Gap: no alarm watches the DLQ in the demo.
+2026-11-19T20:31:00Z  Before: upload queue 0 visible / 0 in flight; DLQ 0 visible / 0 in flight
+2026-11-19T20:31:02Z  FAULT: inline Deny sns:Publish attached to the notifier role (simulated bad permissions change)
+2026-11-19T20:31:34Z  UPLOAD f3-student-1: submissions/f3-student-1/2963c18b-f3-test.pdf 204   (204 = stored in S3)
+2026-11-19T20:31:35Z  UPLOAD f3-student-2: submissions/f3-student-2/9bf921d8-f3-test.pdf 204   (204 = stored in S3)
+2026-11-19T20:31:36Z  UPLOAD f3-student-3: submissions/f3-student-3/f1a643ee-f3-test.pdf 204   (204 = stored in S3)
+2026-11-19T20:31:36Z  Watching the queues every 20 s until all 3 messages reach the DLQ (expected about 5 min)...
+20:31:38Z  upload queue: 0 visible, 0 in flight | DLQ: 0
+20:32:00Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:32:23Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:32:45Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:33:07Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:33:29Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:33:51Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:34:14Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:34:37Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:35:00Z  upload queue: 0 visible, 3 in flight | DLQ: 0
+20:35:29Z  upload queue: 0 visible, 4 in flight | DLQ: 0
+20:35:51Z  upload queue: 0 visible, 4 in flight | DLQ: 0
+20:36:13Z  upload queue: 0 visible, 1 in flight | DLQ: 3
+2026-11-19T20:36:13Z  ALL 3 MESSAGES IN THE DLQ (4 min 41 s after the uploads)
+-- impact check: are the files and the upload records safe?
+2026-11-19T20:36:17Z  IMPACT f3-student-1: files in S3 = 2, UPLOAD# records in DynamoDB = 2, email = not sent
+2026-11-19T20:36:20Z  IMPACT f3-student-2: files in S3 = 1, UPLOAD# records in DynamoDB = 1, email = not sent
+2026-11-19T20:36:23Z  IMPACT f3-student-3: files in S3 = 1, UPLOAD# records in DynamoDB = 1, email = not sent
+2026-11-19T20:36:25Z  Notifier log: 10
+0 log events containing AuthorizationError (SNS publish denied) since the uploads
+2026-11-19T20:37:51Z  FIX: Deny removed from the notifier role
+2026-11-19T20:38:22Z  REDRIVE started: DLQ -> upload queue (task eyJ0YXNrSWQiOiI4NWRhZWIxYi04YzZlLTQ0YzctYTQxZS1kNzJkNmI0YjNiMmYiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczphcC1zb3V0aGVhc3QtMTozNjMyNDIxMDQ4MDU6ZHNvMzAzLWV4YW0tbmFtZ3llbHctYXBwLVVwbG9hZERMUS13eU1nUWM2NDV1MHMifQ==)
+20:38:27Z  upload queue: 0 visible, 1 in flight | DLQ: 0 | notified since redrive: 0/3
+20:38:45Z  upload queue: 0 visible, 1 in flight | DLQ: 0 | notified since redrive: 3
+0/3
+20:39:04Z  upload queue: 0 visible, 1 in flight | DLQ: 3 | notified since redrive: 3
+0/3
+20:39:23Z  upload queue: 0 visible, 1 in flight | DLQ: 0 | notified since redrive: 3
+0/3
+20:39:42Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:40:01Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:40:22Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:40:48Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:41:07Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:41:26Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:41:44Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:42:05Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:42:31Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:42:54Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:43:22Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+20:43:44Z  upload queue: 0 visible, 0 in flight | DLQ: 1 | notified since redrive: 3
+0/3
+2026-11-19T20:43:44Z  TIMEOUT waiting for the redrive - investigate
+2026-11-19T20:50:40Z  ---- F3 RESULT (written after the run: the script's counter failed on paginated log output, fixed with --output json; see F3-04) ----
+2026-11-19T20:50:40Z  Fault 20:31:02, uploads 20:31:34-36, all 3 in DLQ 20:36:13, fix 20:37:51, redrive 20:38:22, all 3 notified 20:38:22.6 (log timestamps)
+2026-11-19T20:50:40Z  Uploads -> DLQ: 4 min 41 s (3 attempts x 90 s visibility timeout)
+2026-11-19T20:50:40Z  Redrive -> all 3 emails sent: < 1 s. Fix -> emails: 31 s (incl. 30 s IAM propagation wait). Upload -> email: 6 min 48 s
+2026-11-19T20:50:40Z  4th message: a manual upload by f3-student-1 at 20:34:56 during the fault; its 3rd retry (~20:37:58) ran before the IAM fix had propagated, so it reached the DLQ after the first redrive. Second redrive 20:49:34 delivered it; DLQ 0.
+2026-11-19T20:50:40Z  Messages lost: 0 of 4. Files and UPLOAD# records were safe throughout (RPO 0 for student work).
+2026-11-19T20:50:40Z  Lessons: alarm on DLQ depth > 0; after a fix, re-check the DLQ once a visibility timeout has passed and redrive again until it stays 0; IAM changes take seconds to propagate.

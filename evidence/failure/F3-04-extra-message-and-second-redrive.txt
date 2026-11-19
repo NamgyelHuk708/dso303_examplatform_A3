@@ -1,0 +1,30 @@
+== 2026-11-19T20:49:17Z F3 follow-up: a 4th message and 1 message left in the DLQ
+-- objects for f3-student-1 (key, time stored):
+submissions/f3-student-1/2963c18b-f3-test.pdf	2026-11-19T20:31:35.000Z
+submissions/f3-student-1/e560d9bb-WEB404_JWT_Prototype_Pollution-1.pdf	2026-11-19T20:34:56.000Z
+-- DLQ now:
+ATTRIBUTES	1
+-- notifications sent since 20:31 (log time ms, message):
+[
+    [
+        1795120702578,
+        "{\"notified\": true, \"student\": \"f3-student-2\", \"key\": \"submissions/f3-student-2/9bf921d8-f3-test.pdf\", \"sizeBytes\": 43}\n"
+    ],
+    [
+        1795120702627,
+        "{\"notified\": true, \"student\": \"f3-student-1\", \"key\": \"submissions/f3-student-1/2963c18b-f3-test.pdf\", \"sizeBytes\": 43}\n"
+    ],
+    [
+        1795120702659,
+        "{\"notified\": true, \"student\": \"f3-student-3\", \"key\": \"submissions/f3-student-3/f1a643ee-f3-test.pdf\", \"sizeBytes\": 43}\n"
+    ]
+]
+-- second redrive for the remaining message:
+eyJ0YXNrSWQiOiJhNTZiNWRkNy0wMjczLTQyODUtOTE2NC1hMDU2Zjg1NjQ4YzMiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczphcC1zb3V0aGVhc3QtMTozNjMyNDIxMDQ4MDU6ZHNvMzAzLWV4YW0tbmFtZ3llbHctYXBwLVVwbG9hZERMUS13eU1nUWM2NDV1MHMifQ==
+2026-11-19T20:49:34Z second redrive started; waiting 60 s
+-- notifications sent in the last 2 minutes:
+[
+    "{\"notified\": true, \"student\": \"f3-student-1\", \"key\": \"submissions/f3-student-1/e560d9bb-WEB404_JWT_Prototype_Pollution-1.pdf\", \"sizeBytes\": 582132}\n"
+]
+-- DLQ after the second redrive:
+ATTRIBUTES	0
