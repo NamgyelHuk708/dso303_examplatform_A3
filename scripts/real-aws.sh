@@ -5,7 +5,7 @@
 
 EXPECTED_ACCOUNT=363242104805
 EXPECTED_USER=NamgyelW
-REAL_REGION=us-west-2
+REAL_REGION=ap-southeast-1
 
 # 1. Remove every AWS_* variable (e.g. AWS_PROFILE=floci from floci-env)
 for v in $(env | grep -o '^AWS_[A-Z0-9_]*'); do unset "$v"; done
