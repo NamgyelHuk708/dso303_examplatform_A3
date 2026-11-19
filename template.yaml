@@ -219,7 +219,7 @@ Resources:
         Comment: !Sub '${AWS::StackName} exam frontend'
         DefaultRootObject: index.html
         HttpVersion: http2and3
-        PriceClass: PriceClass_100
+        PriceClass: PriceClass_200   # A3: T1 found a Marseille edge for Bhutan; 200 adds India
         Origins:
           - Id: frontend-s3
             DomainName: !GetAtt FrontendBucket.RegionalDomainName
@@ -271,6 +271,7 @@ Resources:
     Properties:
       CodeUri: src/
       Handler: api.handler
+      ReservedConcurrentExecutions: 200   # A3: L3 burst peak 99 at 400 req/s; guarantees the API its slots
       LoggingConfig:
         LogGroup: !Ref ApiLogGroup
       Environment:
@@ -333,6 +334,8 @@ Resources:
           Properties:
             Queue: !GetAtt UploadQueue.Arn
             BatchSize: 1
+            ScalingConfig:
+              MaximumConcurrency: 2   # A3: upload bursts cannot take slots from the exam API
 
 Outputs:
   ApiUrl:

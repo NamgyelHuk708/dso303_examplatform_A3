@@ -1,0 +1,14 @@
+== deploy of A3 fixes part 1 (ran from the other terminal; this terminal's duplicate sam deploy found the changeset already executed)
+-------------------------------------------------------------------------------------------------
+|                                      DescribeStackEvents                                      |
++--------------------------+----------------------------+---------------------------------------+
+|  2026-11-19T21:46:43.546Z|  dso303-exam-namgyelw-app  |  UPDATE_COMPLETE                      |
+|  2026-11-19T21:46:42.655Z|  dso303-exam-namgyelw-app  |  UPDATE_COMPLETE_CLEANUP_IN_PROGRESS  |
+|  2026-11-19T21:46:40.930Z|  NotifierFunctionUploads   |  UPDATE_COMPLETE                      |
+|  2026-11-19T21:46:34.658Z|  ApiFunction               |  UPDATE_COMPLETE                      |
+|  2026-11-19T21:46:32.819Z|  ApiFunction               |  UPDATE_IN_PROGRESS                   |
+|  2026-11-19T21:46:28.371Z|  FrontendDistribution      |  UPDATE_COMPLETE                      |
+|  2026-11-19T21:46:24.049Z|  FrontendDistribution      |  UPDATE_IN_PROGRESS                   |
+|  2026-11-19T21:46:23.232Z|  NotifierFunctionUploads   |  UPDATE_IN_PROGRESS                   |
+|  2026-11-19T21:46:20.156Z|  dso303-exam-namgyelw-app  |  UPDATE_IN_PROGRESS                   |
++--------------------------+----------------------------+---------------------------------------+

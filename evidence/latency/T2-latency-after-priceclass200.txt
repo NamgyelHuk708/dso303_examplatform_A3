@@ -1,0 +1,20 @@
+== latency from this laptop, 2026-11-19T21:49:33Z UTC, 20 samples per target
+== public IP / ISP of this laptop (for context):
+Phuntsholing BT AS134715 Government Technology Agency
+measuring ap-southeast-1 (DynamoDB regional endpoint)...
+measuring ap-south-1 (DynamoDB regional endpoint)...
+measuring us-east-1 (DynamoDB regional endpoint)...
+measuring the deployed API in Singapore (full GET /exam/demo)...
+measuring the CloudFront frontend...
+== CloudFront edge serving this laptop (x-amz-cf-pop; the first 3 letters are an airport code):
+x-cache: RefreshHit from cloudfront
+x-amz-cf-pop: DEL54-P6
+
+== summary (milliseconds; TCP connect is about one round trip; TLS adds about one more)
+target                            tcp med  tcp p90  tcp min  tls med  total med  total p90
+ap-southeast-1                      154.7    291.2     84.2    321.5      418.7      858.4
+ap-south-1                          113.6    348.3     55.8    245.6      309.8      907.0
+us-east-1                           394.1    593.4    321.6    913.7     1286.7     1615.0
+api-singapore-full-request          136.2    420.9     87.1    319.1      570.2     1215.6
+cloudfront-frontend                  71.2    395.3     39.4    266.6      761.6     1584.6
+Raw samples: evidence/latency/T1-latency-samples.csv
