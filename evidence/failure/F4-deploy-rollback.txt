@@ -1,0 +1,102 @@
+	Uploading to app/f00e7f0ab091b9d05efab817327fbf78  11836 / 11836  (100.00%)
+File with same data already exists at app/f00e7f0ab091b9d05efab817327fbf78, skipping upload
+File with same data already exists at app/f00e7f0ab091b9d05efab817327fbf78, skipping upload
+
+	Deploying with following values
+	===============================
+	Stack name                   : dso303-exam-namgyelw-app
+	Region                       : ap-southeast-1
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : dso303-exam-namgyelw-bootstrap-artifactbucket-as8rle3kdjp5
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"NotifyEmail": "02230291.cst@rub.edu.bt"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+	Uploading to app/c6e268e025069cc7f5789c6d2399fa5e.template  11729 / 11729  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement            
+-------------------------------------------------------------------------------------------------
+* Modify                 ApiFunction              AWS::Lambda::Function    False                  
+* Modify                 HealthFunction           AWS::Lambda::Function    False                  
+* Modify                 NotifierFunction         AWS::Lambda::Function    False                  
+* Modify                 ServerlessHttpApi        AWS::ApiGatewayV2::Api   False                  
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:ap-southeast-1:363242104805:changeSet/samcli-deploy1795122011/8b87ce08-39e9-4eb3-a2c6-171502fa3987
+
+
+2026-11-20 03:00:32 - Waiting for stack create/update to complete
+
+CloudFormation events from stack operations (refresh every 5.0 seconds)
+-------------------------------------------------------------------------------------------------
+ResourceStatus           ResourceType             LogicalResourceId        ResourceStatusReason   
+-------------------------------------------------------------------------------------------------
+UPDATE_IN_PROGRESS       AWS::CloudFormation::S   dso303-exam-namgyelw-    User Initiated         
+                         tack                     app                                             
+UPDATE_IN_PROGRESS       AWS::Lambda::Function    HealthFunction           -                      
+UPDATE_IN_PROGRESS       AWS::Lambda::Function    ApiFunction              -                      
+UPDATE_IN_PROGRESS       AWS::Lambda::Function    NotifierFunction         -                      
+UPDATE_COMPLETE          AWS::Lambda::Function    ApiFunction              -                      
+UPDATE_COMPLETE          AWS::Lambda::Function    HealthFunction           -                      
+UPDATE_COMPLETE          AWS::Lambda::Function    NotifierFunction         -                      
+UPDATE_COMPLETE_CLEANU   AWS::CloudFormation::S   dso303-exam-namgyelw-    -                      
+P_IN_PROGRESS            tack                     app                                             
+UPDATE_COMPLETE          AWS::CloudFormation::S   dso303-exam-namgyelw-    -                      
+                         tack                     app                                             
+-------------------------------------------------------------------------------------------------
+
+CloudFormation outputs from deployed stack
+-------------------------------------------------------------------------------------------------
+Outputs                                                                                         
+-------------------------------------------------------------------------------------------------
+Key                 TableName                                                                   
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68                            
+
+Key                 ApiUrl                                                                      
+Description         -                                                                           
+Value               https://n1y89tzsdc.execute-api.ap-southeast-1.amazonaws.com                 
+
+Key                 UploadDLQUrl                                                                
+Description         -                                                                           
+Value               https://sqs.ap-southeast-1.amazonaws.com/363242104805/dso303-exam-namgyelw- 
+app-UploadDLQ-wyMgQc645u0s                                                                      
+
+Key                 FrontendBucketName                                                          
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu                        
+
+Key                 ApiLogGroup                                                                 
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-ApiLogGroup-QtJYNorVYv2o                           
+
+Key                 NotifierLogGroup                                                            
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-NotifierLogGroup-azhWJlDYL1q5                      
+
+Key                 DistributionId                                                              
+Description         -                                                                           
+Value               E1TE9E4EZ1Z71Y                                                              
+
+Key                 SubmissionsBucketName                                                       
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-submissionsbucket-m32h94blrkp2                     
+
+Key                 FrontendUrl                                                                 
+Description         -                                                                           
+Value               https://d8kzdgbtf2ya8.cloudfront.net                                        
+-------------------------------------------------------------------------------------------------
+
+
+Successfully created/updated stack - dso303-exam-namgyelw-app in ap-southeast-1
+

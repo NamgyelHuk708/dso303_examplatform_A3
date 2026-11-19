@@ -1,0 +1,20 @@
+2026-11-19T20:57:36Z  F4 START  api=https://n1y89tzsdc.execute-api.ap-southeast-1.amazonaws.com
+2026-11-19T20:57:36Z  EXPECTED: after the bad release, autosave returns 500 while exam loading still returns 200 (partial outage). Answers stay in students' open pages and save after the rollback, so no data is lost. RTO = detection + one redeploy, about 2-3 min (target 60 min). Recommended fix: SAM gradual deployment (canary + alarm, automatic rollback).
+2026-11-19T20:57:36Z  PROBE started: autosave + exam load every 5 s as f4-probe -> evidence/failure/F4-probe.csv
+2026-11-19T20:58:06Z  BAD RELEASE built: one line injected into autosave() (file still compiles, so validation would not catch it)
+2026-11-19T20:58:06Z  BAD RELEASE: sam deploy started
+2026-11-19T20:58:58Z  BAD RELEASE: sam deploy finished (output in F4-deploy-bad.txt)
+2026-11-19T20:58:58Z  Working copy of src/api.py restored to the committed version (the bad code is only live in AWS)
+2026-11-19T20:58:58Z  DETECTED: probe at 2026-11-19T20:58:53Z saw autosave return 500 (in production: a CloudWatch alarm on 5xx)
+2026-11-19T20:58:58Z  Leaving the bad release live for 60 s so the errors show in CloudWatch
+2026-11-19T20:59:58Z  ROLLBACK: redeploying the committed api.py
+2026-11-19T21:00:53Z  ROLLBACK: sam deploy finished (output in F4-deploy-rollback.txt)
+2026-11-19T21:00:53Z  RECOVERED: probe at 2026-11-19T21:00:44Z saw autosave return 200
+2026-11-19T21:01:23Z  PROBE stopped
+2026-11-19T21:01:23Z  src/api.py matches the committed version
+2026-11-19T21:01:24Z  ---- F4 RESULT ----
+Probes: 33. Autosave failed: 16 (codes 500). Exam load failed: 0.
+Bad deploy started 20:58:06; first failed autosave 20:58:53 (47 s into the deploy)
+Rollback started 20:59:58; last failed autosave 21:00:37
+First good autosave 21:00:44: rollback took 46 s
+Autosave outage seen by clients: 111 s (+/- 5 s); detection to recovery: 111 s, of which 46 s was the redeploy
