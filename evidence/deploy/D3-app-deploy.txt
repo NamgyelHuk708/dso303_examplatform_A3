@@ -1,0 +1,286 @@
+	Uploading to app/c2404b0235103b1764d81b54e6710b0b  10675 / 10675  (100.00%)
+File with same data already exists at app/c2404b0235103b1764d81b54e6710b0b, skipping upload
+File with same data already exists at app/c2404b0235103b1764d81b54e6710b0b, skipping upload
+
+	Deploying with following values
+	===============================
+	Stack name                   : dso303-exam-namgyelw-app
+	Region                       : ap-southeast-1
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : dso303-exam-namgyelw-bootstrap-artifactbucket-as8rle3kdjp5
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"NotifyEmail": "02230291.cst@rub.edu.bt"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+	Uploading to app/eaf30f885a5eb7568952ac47fd2584a4.template  11729 / 11729  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement            
+-------------------------------------------------------------------------------------------------
++ Add                    ApiFunctionAutosavePer   AWS::Lambda::Permissio   N/A                    
+                         mission                  n                                               
++ Add                    ApiFunctionGetExamPerm   AWS::Lambda::Permissio   N/A                    
+                         ission                   n                                               
++ Add                    ApiFunctionRole          AWS::IAM::Role           N/A                    
++ Add                    ApiFunctionSubmitPermi   AWS::Lambda::Permissio   N/A                    
+                         ssion                    n                                               
++ Add                    ApiFunctionUploadUrlPe   AWS::Lambda::Permissio   N/A                    
+                         rmission                 n                                               
++ Add                    ApiFunction              AWS::Lambda::Function    N/A                    
++ Add                    ApiLogGroup              AWS::Logs::LogGroup      N/A                    
++ Add                    ExamTable                AWS::DynamoDB::Table     N/A                    
++ Add                    FrontendBucketPolicy     AWS::S3::BucketPolicy    N/A                    
++ Add                    FrontendBucket           AWS::S3::Bucket          N/A                    
++ Add                    FrontendDistribution     AWS::CloudFront::Distr   N/A                    
+                                                  ibution                                         
++ Add                    FrontendOAC              AWS::CloudFront::Origi   N/A                    
+                                                  nAccessControl                                  
++ Add                    HealthFunctionHealthPe   AWS::Lambda::Permissio   N/A                    
+                         rmission                 n                                               
++ Add                    HealthFunctionRole       AWS::IAM::Role           N/A                    
++ Add                    HealthFunction           AWS::Lambda::Function    N/A                    
++ Add                    HealthLogGroup           AWS::Logs::LogGroup      N/A                    
++ Add                    NotificationsTopic       AWS::SNS::Topic          N/A                    
++ Add                    NotifierFunctionRole     AWS::IAM::Role           N/A                    
++ Add                    NotifierFunctionUpload   AWS::Lambda::EventSour   N/A                    
+                         s                        ceMapping                                       
++ Add                    NotifierFunction         AWS::Lambda::Function    N/A                    
++ Add                    NotifierLogGroup         AWS::Logs::LogGroup      N/A                    
++ Add                    NotifyEmailSubscriptio   AWS::SNS::Subscription   N/A                    
+                         n                                                                        
++ Add                    ServerlessHttpApiApiGa   AWS::ApiGatewayV2::Sta   N/A                    
+                         tewayDefaultStage        ge                                              
++ Add                    ServerlessHttpApi        AWS::ApiGatewayV2::Api   N/A                    
++ Add                    SubmissionsBucketPolic   AWS::S3::BucketPolicy    N/A                    
+                         y                                                                        
++ Add                    SubmissionsBucket        AWS::S3::Bucket          N/A                    
++ Add                    UploadDLQ                AWS::SQS::Queue          N/A                    
++ Add                    UploadQueuePolicy        AWS::SQS::QueuePolicy    N/A                    
++ Add                    UploadQueue              AWS::SQS::Queue          N/A                    
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:ap-southeast-1:363242104805:changeSet/samcli-deploy1795083181/c67412b7-ecb0-4f64-92aa-40f2dd3580d1
+
+
+2026-11-19 16:13:14 - Waiting for stack create/update to complete
+
+CloudFormation events from stack operations (refresh every 5.0 seconds)
+-------------------------------------------------------------------------------------------------
+ResourceStatus           ResourceType             LogicalResourceId        ResourceStatusReason   
+-------------------------------------------------------------------------------------------------
+CREATE_IN_PROGRESS       AWS::CloudFormation::S   dso303-exam-namgyelw-    User Initiated         
+                         tack                     app                                             
+CREATE_IN_PROGRESS       AWS::CloudFront::Origi   FrontendOAC              -                      
+                         nAccessControl                                                           
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     ExamTable                -                      
+CREATE_IN_PROGRESS       AWS::SNS::Topic          NotificationsTopic       -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      ApiLogGroup              -                      
+CREATE_IN_PROGRESS       AWS::S3::Bucket          FrontendBucket           -                      
+CREATE_IN_PROGRESS       AWS::SQS::Queue          UploadDLQ                -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      HealthLogGroup           -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      NotifierLogGroup         -                      
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      ApiLogGroup              Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      NotifierLogGroup         Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::SNS::Topic          NotificationsTopic       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Logs::LogGroup      HealthLogGroup           Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     ExamTable                Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::SQS::Queue          UploadDLQ                Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::S3::Bucket          FrontendBucket           Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::SNS::Topic          NotificationsTopic       -                      
+CREATE_IN_PROGRESS -     AWS::SQS::Queue          UploadDLQ                Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS       AWS::CloudFront::Origi   FrontendOAC              Resource creation      
+                         nAccessControl                                    Initiated              
+CREATE_IN_PROGRESS       AWS::SNS::Subscription   NotifyEmailSubscriptio   -                      
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::SQS::Queue          UploadQueue              -                      
+CREATE_COMPLETE          AWS::CloudFront::Origi   FrontendOAC              -                      
+                         nAccessControl                                                           
+CREATE_IN_PROGRESS       AWS::SNS::Subscription   NotifyEmailSubscriptio   Resource creation      
+                                                  n                        Initiated              
+CREATE_IN_PROGRESS       AWS::SQS::Queue          UploadQueue              Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::SQS::Queue          UploadQueue              Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_COMPLETE          AWS::SNS::Subscription   NotifyEmailSubscriptio   -                      
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::SQS::QueuePolicy    UploadQueuePolicy        -                      
+CREATE_IN_PROGRESS       AWS::SQS::QueuePolicy    UploadQueuePolicy        Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      ApiLogGroup              Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      NotifierLogGroup         Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS -     AWS::Logs::LogGroup      HealthLogGroup           Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_COMPLETE          AWS::Logs::LogGroup      ApiLogGroup              -                      
+CREATE_COMPLETE          AWS::Logs::LogGroup      NotifierLogGroup         -                      
+CREATE_COMPLETE          AWS::Logs::LogGroup      HealthLogGroup           -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     ExamTable                -                      
+CREATE_IN_PROGRESS       AWS::IAM::Role           HealthFunctionRole       -                      
+CREATE_IN_PROGRESS       AWS::IAM::Role           NotifierFunctionRole     -                      
+CREATE_COMPLETE          AWS::S3::Bucket          FrontendBucket           -                      
+CREATE_IN_PROGRESS       AWS::IAM::Role           HealthFunctionRole       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::CloudFront::Distr   FrontendDistribution     -                      
+                         ibution                                                                  
+CREATE_IN_PROGRESS       AWS::IAM::Role           NotifierFunctionRole     Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::CloudFront::Distr   FrontendDistribution     Resource creation      
+                         ibution                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::CloudFront::Distr   FrontendDistribution     Eventual consistency   
+CONFIGURATION_COMPLETE   ibution                                           check initiated        
+CREATE_COMPLETE          AWS::IAM::Role           HealthFunctionRole       -                      
+CREATE_COMPLETE          AWS::IAM::Role           NotifierFunctionRole     -                      
+CREATE_COMPLETE          AWS::SQS::QueuePolicy    UploadQueuePolicy        -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    HealthFunction           -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    NotifierFunction         -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    HealthFunction           Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    HealthFunction           Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS       AWS::Lambda::Function    NotifierFunction         Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    NotifierFunction         Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS       AWS::Lambda::EventSour   NotifierFunctionUpload   -                      
+                         ceMapping                s                                               
+CREATE_IN_PROGRESS       AWS::Lambda::EventSour   NotifierFunctionUpload   Resource creation      
+                         ceMapping                s                        Initiated              
+CREATE_COMPLETE          AWS::Lambda::Function    HealthFunction           -                      
+CREATE_COMPLETE          AWS::Lambda::Function    NotifierFunction         -                      
+CREATE_COMPLETE          AWS::Lambda::EventSour   NotifierFunctionUpload   -                      
+                         ceMapping                s                                               
+CREATE_COMPLETE          AWS::SQS::Queue          UploadDLQ                -                      
+CREATE_COMPLETE          AWS::SQS::Queue          UploadQueue              -                      
+CREATE_COMPLETE          AWS::CloudFront::Distr   FrontendDistribution     -                      
+                         ibution                                                                  
+CREATE_IN_PROGRESS       AWS::S3::BucketPolicy    FrontendBucketPolicy     -                      
+CREATE_IN_PROGRESS       AWS::S3::Bucket          SubmissionsBucket        -                      
+CREATE_IN_PROGRESS       AWS::S3::BucketPolicy    FrontendBucketPolicy     Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::S3::BucketPolicy    FrontendBucketPolicy     -                      
+CREATE_IN_PROGRESS       AWS::S3::Bucket          SubmissionsBucket        Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::S3::Bucket          SubmissionsBucket        -                      
+CREATE_IN_PROGRESS       AWS::S3::BucketPolicy    SubmissionsBucketPolic   -                      
+                                                  y                                               
+CREATE_IN_PROGRESS       AWS::IAM::Role           ApiFunctionRole          -                      
+CREATE_IN_PROGRESS       AWS::S3::BucketPolicy    SubmissionsBucketPolic   Resource creation      
+                                                  y                        Initiated              
+CREATE_COMPLETE          AWS::S3::BucketPolicy    SubmissionsBucketPolic   -                      
+                                                  y                                               
+CREATE_IN_PROGRESS       AWS::IAM::Role           ApiFunctionRole          Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::IAM::Role           ApiFunctionRole          -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    ApiFunction              -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    ApiFunction              Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS -     AWS::Lambda::Function    ApiFunction              Eventual consistency   
+CONFIGURATION_COMPLETE                                                     check initiated        
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   ServerlessHttpApi        -                      
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   ServerlessHttpApi        Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::ApiGatewayV2::Api   ServerlessHttpApi        -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   HealthFunctionHealthPe   -                      
+                         n                        rmission                                        
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   ServerlessHttpApiApiGa   -                      
+                         ge                       tewayDefaultStage                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionSubmitPermi   -                      
+                         n                        ssion                                           
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionUploadUrlPe   -                      
+                         n                        rmission                                        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionGetExamPerm   -                      
+                         n                        ission                                          
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionAutosavePer   -                      
+                         n                        mission                                         
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   HealthFunctionHealthPe   Resource creation      
+                         n                        rmission                 Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionUploadUrlPe   Resource creation      
+                         n                        rmission                 Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionAutosavePer   Resource creation      
+                         n                        mission                  Initiated              
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   ServerlessHttpApiApiGa   Resource creation      
+                         ge                       tewayDefaultStage        Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionGetExamPerm   Resource creation      
+                         n                        ission                   Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ApiFunctionSubmitPermi   Resource creation      
+                         n                        ssion                    Initiated              
+CREATE_COMPLETE          AWS::Lambda::Function    ApiFunction              -                      
+CREATE_COMPLETE          AWS::Lambda::Permissio   HealthFunctionHealthPe   -                      
+                         n                        rmission                                        
+CREATE_COMPLETE          AWS::Lambda::Permissio   ApiFunctionUploadUrlPe   -                      
+                         n                        rmission                                        
+CREATE_COMPLETE          AWS::Lambda::Permissio   ApiFunctionAutosavePer   -                      
+                         n                        mission                                         
+CREATE_COMPLETE          AWS::Lambda::Permissio   ApiFunctionGetExamPerm   -                      
+                         n                        ission                                          
+CREATE_COMPLETE          AWS::ApiGatewayV2::Sta   ServerlessHttpApiApiGa   -                      
+                         ge                       tewayDefaultStage                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   ApiFunctionSubmitPermi   -                      
+                         n                        ssion                                           
+CREATE_COMPLETE          AWS::CloudFormation::S   dso303-exam-namgyelw-    -                      
+                         tack                     app                                             
+-------------------------------------------------------------------------------------------------
+
+CloudFormation outputs from deployed stack
+-------------------------------------------------------------------------------------------------
+Outputs                                                                                         
+-------------------------------------------------------------------------------------------------
+Key                 TableName                                                                   
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68                            
+
+Key                 ApiUrl                                                                      
+Description         -                                                                           
+Value               https://n1y89tzsdc.execute-api.ap-southeast-1.amazonaws.com                 
+
+Key                 UploadDLQUrl                                                                
+Description         -                                                                           
+Value               https://sqs.ap-southeast-1.amazonaws.com/363242104805/dso303-exam-namgyelw- 
+app-UploadDLQ-wyMgQc645u0s                                                                      
+
+Key                 FrontendBucketName                                                          
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu                        
+
+Key                 ApiLogGroup                                                                 
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-ApiLogGroup-QtJYNorVYv2o                           
+
+Key                 NotifierLogGroup                                                            
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-NotifierLogGroup-azhWJlDYL1q5                      
+
+Key                 DistributionId                                                              
+Description         -                                                                           
+Value               E1TE9E4EZ1Z71Y                                                              
+
+Key                 SubmissionsBucketName                                                       
+Description         -                                                                           
+Value               dso303-exam-namgyelw-app-submissionsbucket-m32h94blrkp2                     
+
+Key                 FrontendUrl                                                                 
+Description         -                                                                           
+Value               https://d8kzdgbtf2ya8.cloudfront.net                                        
+-------------------------------------------------------------------------------------------------
+
+
+Successfully created/updated stack - dso303-exam-namgyelw-app in ap-southeast-1
+

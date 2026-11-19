@@ -1,0 +1,13 @@
+== Lambda concurrency by region 2026-11-19T10:06:27Z
+-- ap-southeast-1
+account-settings (limit, unreserved): 1000	1000
+service-quotas applied value: Concurrent executions	1000.0
+-- ap-south-1
+account-settings (limit, unreserved): 10	10
+service-quotas applied value: Concurrent executions	10.0
+-- us-east-1
+account-settings (limit, unreserved): 10	10
+service-quotas applied value: Concurrent executions	10.0
+-- us-west-2
+account-settings (limit, unreserved): 10	10
+service-quotas applied value: Concurrent executions	10.0

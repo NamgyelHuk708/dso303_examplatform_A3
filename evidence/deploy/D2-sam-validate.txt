@@ -1,0 +1,1 @@
+/home/namgyel/Desktop/SEM_7/DSO303/dso303-exam-platform-a3/template.yaml is a valid SAM Template

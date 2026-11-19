@@ -1,0 +1,47 @@
+== preflight 2026-11-19T10:03:41Z region=ap-southeast-1
+{
+    "UserId": "AIDAVJEXKU7S772ACKFTL",
+    "Account": "363242104805",
+    "Arn": "arn:aws:iam::363242104805:user/NamgyelW"
+}
+== Lambda account settings (ap-southeast-1)
+{
+    "AccountLimit": {
+        "TotalCodeSize": 322122547200,
+        "CodeSizeUnzipped": 262144000,
+        "CodeSizeZipped": 52428800,
+        "ConcurrentExecutions": 1000,
+        "UnreservedConcurrentExecutions": 1000
+    },
+    "AccountUsage": {
+        "TotalCodeSize": 0,
+        "FunctionCount": 0
+    }
+}
+== Functions in ap-southeast-1
+== Stacks in ap-southeast-1
+== Account-level Lambda concurrency in ap-southeast-1, last 7 days (hours with any use)
+----------------------------------
+|       GetMetricStatistics      |
++------------------------+-------+
+|  2026-11-17T13:03:00Z  |  10.0 |
+|  2026-11-17T14:03:00Z  |  1.0  |
+|  2026-11-17T15:03:00Z  |  10.0 |
+|  2026-11-17T16:03:00Z  |  5.0  |
+|  2026-11-17T17:03:00Z  |  6.0  |
++------------------------+-------+
+== OIDC providers
+{
+    "OpenIDConnectProviderList": [
+        {
+            "Arn": "arn:aws:iam::363242104805:oidc-provider/token.actions.githubusercontent.com"
+        }
+    ]
+}
+== Leftover A2 roles (expect NoSuchEntity for both)
+
+An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name dso303-exam-namgyelw-cfn-exec cannot be found.
+
+An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name dso303-exam-namgyelw-github-deploy cannot be found.
+== Leftover A2 stacks in us-west-2 (expect [])
+[]

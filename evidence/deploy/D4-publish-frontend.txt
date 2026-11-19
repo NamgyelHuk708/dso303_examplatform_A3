@@ -1,0 +1,5 @@
+Completed 10.2 KiB/10.3 KiB (19.1 KiB/s) with 2 file(s) remainingupload: ../../../../../../tmp/tmp.8sMyVRykJs/index.html to s3://dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu/index.html
+Completed 10.2 KiB/10.3 KiB (19.1 KiB/s) with 1 file(s) remainingCompleted 10.3 KiB/10.3 KiB (11.5 KiB/s) with 1 file(s) remainingupload: ../../../../../../tmp/tmp.8sMyVRykJs/config.js to s3://dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu/config.js
+IEG8O75AP2858YB3PSL5XY0ESJ	InProgress
+Published version: ba54652 built 2026-11-19T10:19Z
+Open: https://d8kzdgbtf2ya8.cloudfront.net

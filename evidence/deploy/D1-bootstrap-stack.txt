@@ -1,0 +1,28 @@
+== bootstrap deploy 2026-11-19T10:09:36Z region=ap-southeast-1
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - dso303-exam-namgyelw-bootstrap
+== outputs
+[
+    "CREATE_COMPLETE",
+    [
+        {
+            "Key": "owner",
+            "Value": "NamgyelW"
+        },
+        {
+            "Key": "project",
+            "Value": "dso303-exam"
+        }
+    ]
+]
+----------------------------------------------------------------------------------------------
+|                                       DescribeStacks                                       |
++----------------------+---------------------------------------------------------------------+
+|       OutputKey      |                             OutputValue                             |
++----------------------+---------------------------------------------------------------------+
+|  ArtifactBucketName  |  dso303-exam-namgyelw-bootstrap-artifactbucket-as8rle3kdjp5         |
+|  CfnExecutionRoleArn |  arn:aws:iam::363242104805:role/dso303-exam-namgyelw-cfn-exec       |
+|  GitHubDeployRoleArn |  arn:aws:iam::363242104805:role/dso303-exam-namgyelw-github-deploy  |
++----------------------+---------------------------------------------------------------------+
