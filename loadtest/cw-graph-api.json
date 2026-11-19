@@ -1,0 +1,13 @@
+{
+    "metrics": [
+        [ "AWS/ApiGateway", "Count", "ApiId", "n1y89tzsdc", { "id": "m1" } ],
+        [ ".", "Latency", ".", ".", { "id": "m2", "stat": "p99", "yAxis": "right" } ],
+        [ ".", "5xx", ".", ".", { "id": "m3" } ]
+    ],
+    "view": "timeSeries",
+    "stacked": false,
+    "region": "ap-southeast-1",
+    "stat": "Sum",
+    "period": 60,
+    "title": "L1 baseline – HTTP API requests, 5xx, p99 latency"
+}

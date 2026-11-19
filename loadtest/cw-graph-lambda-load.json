@@ -1,0 +1,13 @@
+{
+    "metrics": [
+        [ "AWS/Lambda", "Invocations", "FunctionName", "dso303-exam-namgyelw-app-ApiFunction-X0zYtEWVa7bu", { "id": "m1" } ],
+        [ ".", "ConcurrentExecutions", ".", ".", { "id": "m2", "stat": "Maximum", "yAxis": "right" } ],
+        [ ".", "Throttles", ".", ".", { "id": "m3" } ]
+    ],
+    "view": "timeSeries",
+    "stacked": false,
+    "region": "ap-southeast-1",
+    "stat": "Sum",
+    "period": 60,
+    "title": "L1 baseline – ApiFunction, reserved concurrency 10"
+}

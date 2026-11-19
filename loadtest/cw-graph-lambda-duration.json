@@ -1,0 +1,13 @@
+{
+    "metrics": [
+        [ "AWS/Lambda", "Duration", "FunctionName", "dso303-exam-namgyelw-app-ApiFunction-X0zYtEWVa7bu", { "id": "m1" } ],
+        [ "...", { "id": "m2", "stat": "p50" } ],
+        [ "...", { "id": "m3", "stat": "p99" } ]
+    ],
+    "view": "timeSeries",
+    "stacked": false,
+    "region": "ap-southeast-1",
+    "stat": "Average",
+    "period": 60,
+    "title": "L1 baseline – ApiFunction Duration (ms)"
+}
