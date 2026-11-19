@@ -1,0 +1,38 @@
+== 2026-11-19T20:21:59Z unplanned 503s after F2: checking the API function's concurrency
+-- current reserved concurrency:
+{
+    "ReservedConcurrentExecutions": 0
+}
+-- CloudTrail: concurrency changes since 19:20 UTC (time, action, who):
+1795119277.0	GetFunctionConcurrency	NamgyelW
+1795119277.0	PutFunctionConcurrency20171031	NamgyelW
+1795119272.0	ListProvisionedConcurrencyConfigs	NamgyelW
+1795119263.0	ListProvisionedConcurrencyConfigs	NamgyelW
+1795119263.0	GetFunctionConcurrency	NamgyelW
+1795119090.0	DeleteFunctionConcurrency20171031	NamgyelW
+1795118969.0	PutFunctionConcurrency20171031	NamgyelW
+== 2026-11-19T20:23:20Z fix: remove the leftover zero setting
+-- F1 student (f1-victim) through the API:
+HTTP/2 200 
+date: Thu, 19 Nov 2026 20:23:28 GMT
+content-type: application/json
+content-length: 1032
+apigw-requestid: HGseGgorSQ0EJGg=
+
+{"examId": "demo", "title": "DSO303 Demo Quiz - Cloud Exam Platform", "durationMinutes": 20, "questions": [{"id": "q1", "options": {"A": "Amazon S3", "B": "Amazon EBS", "C": "The Lambda /tmp folder", "D": "DynamoDB"}, "text": "Where are assignment files stored in this platform?", "type": "mcq"}, {"id": "q2", "options": {"A": "Messages waiting for their first delivery", "B": "Messages that failed processing several times", "C": "Deleted messages", "D": "Encrypted messages only"}, "text": "What does an SQS dead-letter queue hold?", "type": "mcq"}, {"id": "q3", "options": {"A": "None", "B": "One", "C": "All of them", "D": "It only runs in one AZ"}, "text": "How many Availability Zones can this design lose and keep running?", "type": "mcq"}, {"id": "q4", "text": "In one sentence: why do uploads go straight to S3 with a presigned URL instead of through the API?", "type": "short"}], "saved": {"answers": {"q1": "A", "q2": "B", "q4": "F1 good answer saved before the incident"}, "savedAt": "2026-11-19T19:53:00.982659+00:00"}}
+-- F2 student (f2-browser) through the API:
+{
+ "answers": {
+  "q1": "A",
+  "q2": "B",
+  "q3": "B",
+  "q4": "answer after the outage"
+ },
+ "savedAt": "2026-11-19T20:23:23.733774+00:00"
+}
+-- CloudTrail times decoded (UTC):
+   20:09:29  PutFunctionConcurrency     F2 script: outage start
+   20:11:30  DeleteFunctionConcurrency  F2 script: recovery
+   20:14:23-32  Get/List concurrency    console page opened
+   20:14:37  PutFunctionConcurrency     console edit set reserved concurrency back to 0 (unintended)
+   20:19:33  first symptom noticed      F1 repair's API check returned 503 (about 5 min unnoticed)

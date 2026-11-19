@@ -1,0 +1,39 @@
+== 2026-11-19T20:21:02Z manual re-check: the repair script's API call returned no 'saved' field
+-- 1. live table, read directly:
+{
+    "Item": {
+        "answers": {
+            "M": {
+                "q1": {
+                    "S": "A"
+                },
+                "q2": {
+                    "S": "B"
+                },
+                "q4": {
+                    "S": "F1 good answer saved before the incident"
+                }
+            }
+        },
+        "savedAt": {
+            "S": "2026-11-19T19:53:00.982659+00:00"
+        },
+        "pk": {
+            "S": "ATTEMPT#demo#f1-victim"
+        },
+        "final": {
+            "BOOL": false
+        },
+        "sk": {
+            "S": "ANSWERS"
+        }
+    }
+}
+-- 2. API, with status line and headers:
+HTTP/2 503 
+date: Thu, 19 Nov 2026 20:21:04 GMT
+content-type: application/json
+content-length: 33
+apigw-requestid: HGsHsjAxyQ0EPJA=
+
+{"message":"Service Unavailable"}

@@ -1,0 +1,58 @@
+2026-11-19T19:52:59Z  F1 START  table=dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68  api=https://n1y89tzsdc.execute-api.ap-southeast-1.amazonaws.com
+2026-11-19T19:52:59Z  EXPECTED: the student's saved answers disappear (API returns none). PITR restores any second within 35 days, so no data is lost (RPO target 5 min). RTO = wait for a restorable point + restore + repair, expected 20-45 min (target 60 min).
+-- PITR status before the incident:
+{
+    "PointInTimeRecoveryStatus": "ENABLED",
+    "RecoveryPeriodInDays": 35,
+    "EarliestRestorableDateTime": 1795083208.0,
+    "LatestRestorableDateTime": 1795117679.753
+}
+{"saved": true, "savedAt": "2026-11-19T19:53:00.982659+00:00"}
+2026-11-19T19:53:01Z  GOOD STATE saved for f1-victim, API returns: {"answers": {"q1": "A", "q2": "B", "q4": "F1 good answer saved before the incident"}, "savedAt": "2026-11-19T19:53:00.982659+00:00"}
+2026-11-19T19:54:02Z  INCIDENT: ANSWERS item for f1-victim deleted from the live table (simulated faulty admin script)
+2026-11-19T19:54:03Z  IMPACT: API now returns: {"answers": {}, "savedAt": null}
+2026-11-19T19:54:03Z  Restore point chosen: 2026-11-19T19:53:31Z (30 s before the incident, 30 s after the good write)
+2026-11-19T19:57:36Z  DETECTED. Waiting until PITR's latest restorable time passes 2026-11-19T19:53:31Z
+2026-11-19T19:58:39Z  PITR can now restore to 2026-11-19T19:53:31Z (latest restorable time: 2026-11-19T19:53:39Z)
+dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore	CREATING
+2026-11-19T19:58:40Z  RESTORE STARTED into dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore
+2026-11-19T20:19:29Z  RESTORED TABLE ACTIVE: dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore
+-- item found in the restored table:
+{
+    "answers": {
+        "M": {
+            "q1": {
+                "S": "A"
+            },
+            "q2": {
+                "S": "B"
+            },
+            "q4": {
+                "S": "F1 good answer saved before the incident"
+            }
+        }
+    },
+    "savedAt": {
+        "S": "2026-11-19T19:53:00.982659+00:00"
+    },
+    "pk": {
+        "S": "ATTEMPT#demo#f1-victim"
+    },
+    "final": {
+        "BOOL": false
+    },
+    "sk": {
+        "S": "ANSWERS"
+    }
+}
+2026-11-19T20:19:33Z  REPAIRED: item copied from dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore back into the live table
+2026-11-19T20:19:33Z  VERIFY: API now returns: 
+2026-11-19T20:19:33Z  ---- F1 RESULT ----
+2026-11-19T20:19:33Z  Good state written 2026-11-19T19:53:01Z, incident 2026-11-19T19:54:01Z, restore point 2026-11-19T19:53:31Z
+2026-11-19T20:19:34Z  Wait for a restorable point + start: 4 min 39 s
+2026-11-19T20:19:34Z  Restore + repair + verify:           20 min 53 s
+2026-11-19T20:19:34Z  RTO measured (incident -> verified):  25 min 32 s (target 60 min)
+2026-11-19T20:19:34Z  RPO measured: 0 - the item came back exactly as written at 2026-11-19T19:53:01Z; PITR restores to the second (target 5 min)
+2026-11-19T20:23:51Z  VERIFY (manual re-check): data back in the live table at 20:19:33; the API's 503 was an unrelated leftover throttle (see F2-07); API confirmed after removing it - see F2-07-unplanned-throttle-found.txt
+dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore	DELETING
+2026-11-19T20:23:55Z  CLEANUP: restored table dso303-exam-namgyelw-app-ExamTable-1NKC7W7KJLX68-f1-restore deleted

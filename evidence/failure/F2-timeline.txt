@@ -1,0 +1,16 @@
+2026-11-19T20:08:27Z  F2 START  function=dso303-exam-namgyelw-app-ApiFunction-X0zYtEWVa7bu  api=https://n1y89tzsdc.execute-api.ap-southeast-1.amazonaws.com
+2026-11-19T20:08:27Z  EXPECTED: every API call fails (5xx) during the outage. The exam page shows 'Save failed, retrying in 30 s' and keeps the answers in memory; the first autosave after recovery stores them, so nothing is lost while the tab stays open. A refresh during the outage loses unsaved answers (no local backup). Recovery should take seconds once the setting is removed (RTO target 60 min).
+2026-11-19T20:08:27Z  PROBE started: autosave every 5 s as f2-probe -> evidence/failure/F2-probe.csv
+2026-11-19T20:08:27Z  Waiting 60 s before the outage (the browser page should show 'All changes saved')
+2026-11-19T20:09:29Z  OUTAGE START: reserved concurrency of the API function set to 0 (every invocation throttled)
+2026-11-19T20:09:29Z  Browser: type a new answer now; within 30 s the page should show 'Save failed'
+2026-11-19T20:11:30Z  RECOVERY ACTION: zero setting removed (fix applied)
+2026-11-19T20:11:30Z  Browser: do not refresh; within 30 s the page should show 'All changes saved'
+2026-11-19T20:12:30Z  PROBE stopped
+2026-11-19T20:12:30Z  ---- F2 RESULT ----
+Probes sent: 43, failed: 22, failure status codes: 503
+Outage started 20:09:29; first failed probe 20:09:29 (0 s later)
+Recovery action 20:11:30; last failed probe 20:11:29
+First successful probe after recovery: 20:11:34 (4 s after the recovery action)
+Outage seen by clients: 125 s (+/- 5 s probe interval)
+2026-11-19T20:12:30Z  RPO for a student: answers typed during the outage are kept by the open page and saved on the next autosave after recovery (verify in the browser screenshots).
