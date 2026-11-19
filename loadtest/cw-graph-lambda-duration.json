@@ -9,5 +9,6 @@
     "region": "ap-southeast-1",
     "stat": "Average",
     "period": 60,
+    "yAxis": { "left": { "min": 0, "max": 100 } },
     "title": "L1 baseline – ApiFunction Duration (ms)"
 }

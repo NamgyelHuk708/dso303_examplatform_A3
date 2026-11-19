@@ -4,11 +4,17 @@ GET  /exam/{examId}            questions (never the answer key) + any autosaved 
 PUT  /exam/{examId}/autosave   overwrite the student's saved answers (page calls it every 30 s)
 POST /exam/{examId}/submit     save final answers, auto-mark MCQs, store the result
 POST /upload-url               presigned S3 POST for a PDF/ZIP: max 50 MB, valid 5 minutes
+
+A3 change (load-test fix 1): the exam paper and answer key are cached in memory per Lambda
+environment for EXAM_CACHE_SECONDS. They do not change during an exam, so a warm environment
+reads them from DynamoDB once per cache period instead of on every request. DynamoDB calls per
+request: GET 2 -> 1, autosave 2 -> 1, submit 4 -> 2. Student answers are never cached.
 """
 import base64
 import json
 import os
 import re
+import time
 import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -26,6 +32,21 @@ DEMO = json.loads((Path(__file__).parent / "demo_exam.json").read_text())
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 ALLOWED_UPLOADS = {".pdf": "application/pdf", ".zip": "application/zip"}
 ID_RE = re.compile(r"^[A-Za-z0-9-]{1,40}$")
+
+# Per-environment cache: name -> (expires at, value). Lives as long as the warm environment.
+CACHE_SECONDS = int(os.environ.get("EXAM_CACHE_SECONDS", "300"))
+_CACHE = {}
+
+
+def cached(name, loader):
+    """Return a cached value, calling loader() only when it is missing or expired."""
+    hit = _CACHE.get(name)
+    if hit is not None and hit[0] > time.monotonic():
+        return hit[1]
+    value = loader()
+    if value is not None:
+        _CACHE[name] = (time.monotonic() + CACHE_SECONDS, value)
+    return value
 
 
 def now():
@@ -47,10 +68,8 @@ def attempt_pk(exam_id, student):
     return f"ATTEMPT#{exam_id}#{student}"
 
 
-def load_exam(exam_id):
-    """Return the exam; seed the demo exam from code on first use (no manual step)."""
-    if exam_id != DEMO["examId"]:
-        return None
+def read_or_seed_exam(exam_id):
+    """Read the exam from DynamoDB; seed the demo exam from code on first use (no manual step)."""
     item = TABLE.get_item(Key={"pk": f"EXAM#{exam_id}", "sk": "META"}).get("Item")
     if item is None:
         item = {"pk": f"EXAM#{exam_id}", "sk": "META", "title": DEMO["title"],
@@ -58,6 +77,19 @@ def load_exam(exam_id):
         TABLE.put_item(Item=item)
         TABLE.put_item(Item={"pk": f"EXAM#{exam_id}", "sk": "KEY", "answers": DEMO["answerKey"]})
     return item
+
+
+def load_exam(exam_id):
+    """Return the exam paper (cached per environment), or None for an unknown exam."""
+    if exam_id != DEMO["examId"]:
+        return None
+    return cached(f"EXAM#{exam_id}", lambda: read_or_seed_exam(exam_id))
+
+
+def load_key(exam_id):
+    """Return the answer key (cached per environment). Never sent to the browser."""
+    return cached(f"KEY#{exam_id}", lambda: TABLE.get_item(
+        Key={"pk": f"EXAM#{exam_id}", "sk": "KEY"})["Item"]["answers"])
 
 
 def save_answers(exam_id, data, final):
@@ -100,7 +132,7 @@ def submit(exam_id, data):
     item = save_answers(exam_id, data, final=True)
     if item is None:
         return reply(400, {"error": "studentId and an answers object are required"})
-    key = TABLE.get_item(Key={"pk": f"EXAM#{exam_id}", "sk": "KEY"})["Item"]["answers"]
+    key = load_key(exam_id)
     mcqs = [q for q in exam["questions"] if q["type"] == "mcq"]
     correct = sum(1 for q in mcqs if item["answers"].get(q["id"]) == key.get(q["id"]))
     result = {"pk": item["pk"], "sk": "RESULT", "mcqScore": correct, "mcqTotal": len(mcqs),
