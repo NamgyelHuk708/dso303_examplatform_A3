@@ -5,7 +5,7 @@ stack_name = "dso303-exam-namgyelw-app"
 
 [default.deploy.parameters]
 region = "ap-southeast-1"
-s3_bucket = "dso303-exam-namgyelw-bootstrap-artifactbucket-d2ispl6g46qa"
+s3_bucket = "dso303-exam-namgyelw-bootstrap-artifactbucket-as8rle3kdjp5"
 s3_prefix = "app"
 role_arn = "arn:aws:iam::363242104805:role/dso303-exam-namgyelw-cfn-exec"
 capabilities = "CAPABILITY_IAM"
