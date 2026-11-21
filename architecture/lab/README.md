@@ -16,6 +16,11 @@ Import into the Cloud Architecture Lab (https://main.d35uam9e2t7o65.amplifyapp.c
 
 F3 (notifier failure) is **not** modelled here. The simulator's cascade logic treats a failed SQS consumer as breaking the upload itself, while real SQS holds the message (as the live F3 test showed: 0 of 4 lost). The real F3 evidence is in `evidence/failure/F3-*`.
 
-## Evidence
+## Screenshots
 
-[Design as built in the lab](../a3-architecture.png) · [Scenario results from the simulator engine](../../evidence/simulator-a3-results.txt)
+[Walkthrough 1](../../evidence/simulator/A3-01-walkthrough1.png) ·
+[Walkthrough 2](../../evidence/simulator/A3-02-walkthrough2.png) ·
+[AZ-A failed, walkthrough 1](../../evidence/simulator/A3-03-az-a-failed-walkthrough1.png) ·
+[AZ-A failed, walkthrough 2](../../evidence/simulator/A3-04-az-a-failed-walkthrough2.png) ·
+[F2 API outage](../../evidence/simulator/A3-05-f2-api-outage.png) ·
+[Engine check output](../../evidence/simulator-a3-results.txt)
