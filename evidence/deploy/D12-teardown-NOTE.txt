@@ -1,0 +1,6 @@
+Teardown of the Singapore stacks, 21 Nov 2026, in two runs:
+D12a: app stack emptied and delete-stack issued; the wait then failed on a network drop
+      ("Could not connect to the endpoint URL"), so the script stopped before the bootstrap stack.
+      CloudFormation completed the app-stack deletion on its own.
+D12b: re-run: app stack already gone, bootstrap stack deleted, leftover check empty
+      (no stacks, log groups, CloudFront distributions, IAM roles or tagged resources).
