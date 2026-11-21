@@ -2,7 +2,7 @@
 
 ![A3 revised, cost-optimised architecture](a3-architecture.png)
 
-The diagram is generated from code: [`a3_diagram.py`](a3_diagram.py) (`pip install diagrams`, then `python3 architecture/a3_diagram.py architecture/a3-architecture`). Single points of failure are tagged **[SPOF-n]** on the diagram and explained below.
+The diagram is the design as built in the Cloud Architecture Lab (import any file in [`lab/`](lab/) to open it). Single points of failure are tagged **[SPOF-n]** in the component labels and explained below.
 
 **In one line:** the A2 design, with its VPC removed, pointed at Singapore, and changed wherever the A3 cost estimate or a test found a problem. Every remaining component is either global (edge) or regional and multi-AZ, so nothing in the design lives in one Availability Zone.
 
