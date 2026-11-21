@@ -1,2 +1,3 @@
 A3 optimised - normal month: https://calculator.aws/#/estimate?id=080330219f17f5a955c013601ee4edc201afe452  (prices checked 22 Nov 2026)
 A3 optimised - exam month: https://calculator.aws/#/estimate?id=e13f50492ace1fae3235867b2a1b2a73383ad5cd  (prices checked 22 Nov 2026)
+A3 baseline (A2 design) - exam month: https://calculator.aws/#/estimate?id=d2f3b7fdc42d52b755f2d220c8b1040810d20721  (prices checked 22 Nov 2026)
