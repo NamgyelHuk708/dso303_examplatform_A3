@@ -70,7 +70,7 @@ Resources:
             Transitions:
               - StorageClass: STANDARD_IA
                 TransitionInDays: 30
-              - StorageClass: GLACIER
+              - StorageClass: DEEP_ARCHIVE   # A3 O3: cheapest archive for 5-year records (calculator: $27.18 vs $59.37)
                 TransitionInDays: 180
             ExpirationInDays: 1825
           - Id: abort-incomplete-multipart-uploads
@@ -265,6 +265,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       RetentionInDays: 7
+      LogGroupClass: INFREQUENT_ACCESS   # A3 O5: ~half the ingestion price; alarms use metrics, not log filters
 
   ApiFunction:
     Type: AWS::Serverless::Function
@@ -336,6 +337,58 @@ Resources:
             BatchSize: 1
             ScalingConfig:
               MaximumConcurrency: 2   # A3: upload bursts cannot take slots from the exam API
+
+  # ---------- A3: alarms that the failure tests showed were missing (F2, F3, F4) ----------
+  ApiThrottleAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: 'A3 F2: exam API is being throttled (also catches a reserved concurrency set to 0 by hand)'
+      Namespace: AWS/Lambda
+      MetricName: Throttles
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ApiFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref NotificationsTopic]
+
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: 'A3 F2/F4: the HTTP API is returning 5xx (outage or bad release)'
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref ServerlessHttpApi
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref NotificationsTopic]
+
+  UploadDLQAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: 'A3 F3: a notification failed 3 times and is waiting in the DLQ - fix, then redrive'
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt UploadDLQ.QueueName
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref NotificationsTopic]
 
 Outputs:
   ApiUrl:

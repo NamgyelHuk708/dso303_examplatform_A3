@@ -1,0 +1,40 @@
+
+== a3-az-failure-walkthrough1.json | A3 - AZ-A failure - walkthrough 1
+validator findings: []
+stray: []
+spof: []
+failed nodes: []
+result: 200 true | Request successfully processed across all architectural tiers.
+path: n-student-exam > n-r53 > n-cf > n-waf > n-apigw > n-api > n-ddb
+
+== a3-az-failure-walkthrough2.json | A3 - AZ-A failure - walkthrough 2
+validator findings: []
+stray: []
+spof: []
+failed nodes: []
+result: 202 true | SQS upload queue (+ DLQ, DLQ alarm) [SPOF-7 mitigated: F3, 0 of 4 lost]: operation accepted. Consumers: Workers Lambda (no VPC) - upload notifier, MCQ marking; SQS max concurrency 2 (B3): processed.
+path: n-student-upload > n-s3sub
+
+== a3-f2-api-outage.json | A3 - F2 - exam API unavailable (autosave)
+validator findings: []
+stray: []
+spof: []
+failed nodes: [ 'n-api' ]
+result: 503 false | API Gateway HTTP API - Cognito JWT authorizer, throttling returned 503 Service Unavailable: No healthy compute targets available.
+path: n-student-exam > n-r53 > n-cf > n-waf > n-apigw
+
+== a3-walkthrough1.json | A3 - walkthrough 1 - open exam and autosave
+validator findings: []
+stray: []
+spof: []
+failed nodes: []
+result: 200 true | Request successfully processed across all architectural tiers.
+path: n-student-exam > n-r53 > n-cf > n-waf > n-apigw > n-api > n-ddb
+
+== a3-walkthrough2.json | A3 - walkthrough 2 - 40 MB upload, tutor notified
+validator findings: []
+stray: []
+spof: []
+failed nodes: []
+result: 202 true | SQS upload queue (+ DLQ, DLQ alarm) [SPOF-7 mitigated: F3, 0 of 4 lost]: operation accepted. Consumers: Workers Lambda (no VPC) - upload notifier, MCQ marking; SQS max concurrency 2 (B3): processed.
+path: n-student-upload > n-s3sub

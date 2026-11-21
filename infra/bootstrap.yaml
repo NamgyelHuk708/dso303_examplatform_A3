@@ -104,6 +104,16 @@ Resources:
                   - 'lambda:ListEventSourceMappings'
                   - 'logs:DescribeLogGroups'
                 Resource: '*'
+              - Sid: AppAlarmsOnly   # A3: alarms added after the failure tests (F2, F3, F4)
+                Effect: Allow
+                Action:
+                  - 'cloudwatch:PutMetricAlarm'
+                  - 'cloudwatch:DeleteAlarms'
+                  - 'cloudwatch:DescribeAlarms'
+                  - 'cloudwatch:TagResource'
+                  - 'cloudwatch:UntagResource'
+                  - 'cloudwatch:ListTagsForResource'
+                Resource: !Sub 'arn:aws:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:${AppStackName}-*'
               - Sid: RunTheSamTransform
                 Effect: Allow
                 Action: 'cloudformation:CreateChangeSet'

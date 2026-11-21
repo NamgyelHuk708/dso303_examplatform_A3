@@ -1,0 +1,1440 @@
+{
+  "format": "aws-architecture-lab",
+  "version": 2,
+  "applicationRelease": null,
+  "savedAt": "2026-11-22T03:00:00.000Z",
+  "state": {
+    "draftName": "A3 exam platform - AZ-A failure - walkthrough 1",
+    "nodes": [
+      {
+        "id": "box-region",
+        "type": "boundaryNode",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "label": "AWS Region ap-southeast-1 (Singapore) - A3 revised, cost-optimised design - NO VPC: every component is regional multi-AZ or global, nothing lives in one AZ",
+          "boundaryType": "region",
+          "width": 2200,
+          "height": 1400
+        },
+        "style": {
+          "width": 2200,
+          "height": 1400
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -4
+      },
+      {
+        "id": "box-edge",
+        "type": "boundaryNode",
+        "position": {
+          "x": 30,
+          "y": 60
+        },
+        "data": {
+          "label": "EDGE (global) - Delhi edge serves Bhutan (T2)",
+          "boundaryType": "auth",
+          "width": 380,
+          "height": 880
+        },
+        "style": {
+          "width": 380,
+          "height": 880
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "box-compute",
+        "type": "boundaryNode",
+        "position": {
+          "x": 450,
+          "y": 60
+        },
+        "data": {
+          "label": "API + COMPUTE (serverless, no VPC / NAT / endpoints - O1 saves $192/month)",
+          "boundaryType": "auth",
+          "width": 820,
+          "height": 400
+        },
+        "style": {
+          "width": 820,
+          "height": 400
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "box-data",
+        "type": "boundaryNode",
+        "position": {
+          "x": 450,
+          "y": 500
+        },
+        "data": {
+          "label": "DATA (regional, multi-AZ)",
+          "boundaryType": "auth",
+          "width": 820,
+          "height": 400
+        },
+        "style": {
+          "width": 820,
+          "height": 400
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "box-async",
+        "type": "boundaryNode",
+        "position": {
+          "x": 450,
+          "y": 940
+        },
+        "data": {
+          "label": "ASYNC (uploads, marking, email)",
+          "boundaryType": "auth",
+          "width": 820,
+          "height": 420
+        },
+        "style": {
+          "width": 820,
+          "height": 420
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "box-ops",
+        "type": "boundaryNode",
+        "position": {
+          "x": 1310,
+          "y": 60
+        },
+        "data": {
+          "label": "OPERATE + RECOVER",
+          "boundaryType": "auth",
+          "width": 400,
+          "height": 1300
+        },
+        "style": {
+          "width": 400,
+          "height": 1300
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "box-sec",
+        "type": "boundaryNode",
+        "position": {
+          "x": 1750,
+          "y": 60
+        },
+        "data": {
+          "label": "SECURITY + DELIVERY",
+          "boundaryType": "auth",
+          "width": 420,
+          "height": 1300
+        },
+        "style": {
+          "width": 420,
+          "height": 1300
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "n-student-exam",
+        "type": "serviceNode",
+        "position": {
+          "x": -360,
+          "y": 140
+        },
+        "data": {
+          "serviceId": "user",
+          "label": "Student - opens an exam (walkthrough 1)",
+          "category": "Client / Ingress",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-staff",
+        "type": "serviceNode",
+        "position": {
+          "x": -360,
+          "y": 420
+        },
+        "data": {
+          "serviceId": "user",
+          "label": "Tutors and administrators (400)",
+          "category": "Client / Ingress",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-student-upload",
+        "type": "serviceNode",
+        "position": {
+          "x": -360,
+          "y": 700
+        },
+        "data": {
+          "serviceId": "user",
+          "label": "Student - uploads a 40 MB assignment (walkthrough 2)",
+          "category": "Client / Ingress",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-idp",
+        "type": "serviceNode",
+        "position": {
+          "x": -360,
+          "y": 1000
+        },
+        "data": {
+          "serviceId": "on_premises",
+          "label": "University IdP (SAML/OIDC) [SPOF-1 accepted: outside AWS, university-run HA; break-glass Cognito admins]",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-r53",
+        "type": "serviceNode",
+        "position": {
+          "x": 90,
+          "y": 120
+        },
+        "data": {
+          "serviceId": "route53",
+          "label": "Route 53 - exams.<university domain> alias to CloudFront, health check",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-cf",
+        "type": "serviceNode",
+        "position": {
+          "x": 90,
+          "y": 320
+        },
+        "data": {
+          "serviceId": "cloudfront",
+          "label": "CloudFront - PriceClass_200 (A3: was 100, Bhutan hit Marseille; now Delhi, min RTT 179 -> 39 ms)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "tls": "TLS 1.2+, redirect-to-https",
+            "priceClass": "200",
+            "tutorDownloads": "signed URLs via CloudFront (O4)"
+          }
+        }
+      },
+      {
+        "id": "n-waf",
+        "type": "serviceNode",
+        "position": {
+          "x": 90,
+          "y": 520
+        },
+        "data": {
+          "serviceId": "waf",
+          "label": "AWS WAF - managed rules + per-IP rate rule (campus NAT IPs higher)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-acm",
+        "type": "serviceNode",
+        "position": {
+          "x": 90,
+          "y": 720
+        },
+        "data": {
+          "serviceId": "acm",
+          "label": "ACM certificate (us-east-1, DNS-validated)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-apigw",
+        "type": "serviceNode",
+        "position": {
+          "x": 490,
+          "y": 140
+        },
+        "data": {
+          "serviceId": "api_gateway",
+          "label": "API Gateway HTTP API - Cognito JWT authorizer, throttling",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-api",
+        "type": "serviceNode",
+        "position": {
+          "x": 760,
+          "y": 140
+        },
+        "data": {
+          "serviceId": "lambda",
+          "label": "Exam API Lambda (no VPC) - reserved concurrency 200 [SPOF-3 removed: L1 throttles], exam-paper cache [SPOF-4 removed], PC 50 only in exam windows (O2)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "timeoutSeconds": 15,
+            "memoryMb": 256,
+            "architecture": "arm64",
+            "reservedConcurrency": 200,
+            "provisionedConcurrency": "50, exam windows only (120 h/exam month)",
+            "cache": "exam paper + answer key, 5 min per environment"
+          },
+          "iamRole": {
+            "id": "exam-api-role",
+            "trustPolicy": {
+              "id": "exam-api-role-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "sid": "Lambda",
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "exam-api-role-policy",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "sid": "AttemptsAndExams",
+                    "effect": "Allow",
+                    "actions": [
+                      "dynamodb:GetItem",
+                      "dynamodb:PutItem",
+                      "dynamodb:UpdateItem",
+                      "dynamodb:Query"
+                    ],
+                    "resources": [
+                      "arn:aws:dynamodb:ap-southeast-1:123456789012:table/exam-platform"
+                    ]
+                  },
+                  {
+                    "sid": "PresignUploads",
+                    "effect": "Allow",
+                    "actions": [
+                      "s3:PutObject"
+                    ],
+                    "resources": [
+                      "arn:aws:s3:::exam-platform-submissions/submissions/*"
+                    ]
+                  },
+                  {
+                    "sid": "QueueMarking",
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:SendMessage"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:ap-southeast-1:123456789012:exam-platform-marking"
+                    ]
+                  },
+                  {
+                    "sid": "Telemetry",
+                    "effect": "Allow",
+                    "actions": [
+                      "logs:CreateLogStream",
+                      "logs:PutLogEvents",
+                      "xray:PutTraceSegments",
+                      "cloudwatch:PutMetricData"
+                    ],
+                    "resources": [
+                      "*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n-cognito",
+        "type": "serviceNode",
+        "position": {
+          "x": 1030,
+          "y": 140
+        },
+        "data": {
+          "serviceId": "cognito",
+          "label": "Cognito Essentials - federated to university SSO, groups students/tutors/admins (top cost $125/month)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-sched",
+        "type": "serviceNode",
+        "position": {
+          "x": 1030,
+          "y": 320
+        },
+        "data": {
+          "serviceId": "eventbridge_scheduler",
+          "label": "EventBridge Scheduler - exam open / close / results release",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-s3web",
+        "type": "serviceNode",
+        "position": {
+          "x": 490,
+          "y": 580
+        },
+        "data": {
+          "serviceId": "s3",
+          "label": "S3 frontend bucket - private, CloudFront OAC only",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-ddb",
+        "type": "serviceNode",
+        "position": {
+          "x": 760,
+          "y": 580
+        },
+        "data": {
+          "serviceId": "dynamodb",
+          "label": "DynamoDB exam-platform - on-demand, PITR [SPOF-5 mitigated: F1 RPO 0, RTO 25.5 min], writes stored across AZs",
+          "category": "Database",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "resourceArn": "arn:aws:dynamodb:ap-southeast-1:123456789012:table/exam-platform",
+            "capacity": "on-demand",
+            "pitr": "on (35 days)",
+            "replication": "synchronous, multiple AZs",
+            "deletionProtection": "on"
+          }
+        }
+      },
+      {
+        "id": "n-s3sub",
+        "type": "serviceNode",
+        "position": {
+          "x": 1030,
+          "y": 580
+        },
+        "data": {
+          "serviceId": "s3",
+          "label": "S3 submissions - presigned POST <= 50 MB; Standard -> IA 30 d -> DEEP ARCHIVE 180 d (O3) -> delete 1,825 d",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "resourceArn": "arn:aws:s3:::exam-platform-submissions/submissions/CS101/A1/stu-00417/upload.pdf",
+            "lifecycle": "IA@30d, DeepArchive@180d, expire@1825d",
+            "events": "ObjectCreated submissions/ -> SQS"
+          }
+        }
+      },
+      {
+        "id": "n-sqs-mark",
+        "type": "serviceNode",
+        "position": {
+          "x": 490,
+          "y": 1000
+        },
+        "data": {
+          "serviceId": "sqs",
+          "label": "SQS marking queue (+ DLQ after 3 receives)",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "resourceArn": "arn:aws:sqs:ap-southeast-1:123456789012:exam-platform-marking",
+            "visibilityTimeoutSeconds": 90
+          }
+        }
+      },
+      {
+        "id": "n-worker",
+        "type": "serviceNode",
+        "position": {
+          "x": 760,
+          "y": 1000
+        },
+        "data": {
+          "serviceId": "lambda",
+          "label": "Workers Lambda (no VPC) - upload notifier, MCQ marking; SQS max concurrency 2 (B3)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "timeoutSeconds": 15,
+            "memoryMb": 256,
+            "architecture": "arm64",
+            "sqsMaximumConcurrency": 2
+          },
+          "iamRole": {
+            "id": "worker-role",
+            "trustPolicy": {
+              "id": "worker-role-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "sid": "Lambda",
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "worker-role-policy",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "sid": "ConsumeQueues",
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:ReceiveMessage",
+                      "sqs:DeleteMessage",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:ap-southeast-1:123456789012:exam-platform-uploads",
+                      "arn:aws:sqs:ap-southeast-1:123456789012:exam-platform-marking"
+                    ]
+                  },
+                  {
+                    "sid": "Records",
+                    "effect": "Allow",
+                    "actions": [
+                      "dynamodb:PutItem",
+                      "dynamodb:GetItem"
+                    ],
+                    "resources": [
+                      "arn:aws:dynamodb:ap-southeast-1:123456789012:table/exam-platform"
+                    ]
+                  },
+                  {
+                    "sid": "NotifyTutor",
+                    "effect": "Allow",
+                    "actions": [
+                      "sns:Publish"
+                    ],
+                    "resources": [
+                      "arn:aws:sns:ap-southeast-1:123456789012:exam-platform-tutor-uploads"
+                    ]
+                  },
+                  {
+                    "sid": "Telemetry",
+                    "effect": "Allow",
+                    "actions": [
+                      "logs:CreateLogStream",
+                      "logs:PutLogEvents",
+                      "xray:PutTraceSegments",
+                      "cloudwatch:PutMetricData"
+                    ],
+                    "resources": [
+                      "*"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n-sqs-up",
+        "type": "serviceNode",
+        "position": {
+          "x": 1030,
+          "y": 1000
+        },
+        "data": {
+          "serviceId": "sqs",
+          "label": "SQS upload queue (+ DLQ, DLQ alarm) [SPOF-7 mitigated: F3, 0 of 4 lost]",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "resourceArn": "arn:aws:sqs:ap-southeast-1:123456789012:exam-platform-uploads",
+            "visibilityTimeoutSeconds": 90
+          }
+        }
+      },
+      {
+        "id": "n-sns",
+        "type": "serviceNode",
+        "position": {
+          "x": 760,
+          "y": 1200
+        },
+        "data": {
+          "serviceId": "sns",
+          "label": "SNS tutor-uploads topic - email to tutors",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "resourceArn": "arn:aws:sns:ap-southeast-1:123456789012:exam-platform-tutor-uploads"
+          }
+        }
+      },
+      {
+        "id": "n-ses",
+        "type": "serviceNode",
+        "position": {
+          "x": 1030,
+          "y": 1200
+        },
+        "data": {
+          "serviceId": "ses",
+          "label": "SES - upload receipts and results to students",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-cw",
+        "type": "serviceNode",
+        "position": {
+          "x": 1350,
+          "y": 120
+        },
+        "data": {
+          "serviceId": "cloudwatch",
+          "label": "CloudWatch - IA logs (O5), alarms: Lambda throttles, API 5xx, DLQ > 0 [SPOF-2 drift now alarmed: F2]",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-alarm-sns",
+        "type": "serviceNode",
+        "position": {
+          "x": 1350,
+          "y": 320
+        },
+        "data": {
+          "serviceId": "sns",
+          "label": "SNS on-call alarm topic",
+          "category": "Application Integration",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-xray",
+        "type": "serviceNode",
+        "position": {
+          "x": 1350,
+          "y": 520
+        },
+        "data": {
+          "serviceId": "xray",
+          "label": "X-Ray - 5% sampling",
+          "category": "Developer Tools",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-trail",
+        "type": "serviceNode",
+        "position": {
+          "x": 1350,
+          "y": 720
+        },
+        "data": {
+          "serviceId": "cloudtrail",
+          "label": "CloudTrail - found the F2 console re-throttle",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-backup",
+        "type": "serviceNode",
+        "position": {
+          "x": 1350,
+          "y": 920
+        },
+        "data": {
+          "serviceId": "backup",
+          "label": "AWS Backup - monthly 5 years, copy to 2nd region [SPOF-8 single region: accepted]",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-kms",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 120
+        },
+        "data": {
+          "serviceId": "kms",
+          "label": "KMS - 3 customer-managed keys, S3 Bucket Keys",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-secrets",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 320
+        },
+        "data": {
+          "serviceId": "secrets_manager",
+          "label": "Secrets Manager - IdP client secret, SIS key",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-iam",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 520
+        },
+        "data": {
+          "serviceId": "iam",
+          "label": "IAM - one role per function; GitHub OIDC deploy role",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "n-gd",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 720
+        },
+        "data": {
+          "serviceId": "guardduty",
+          "label": "GuardDuty + Malware Protection for S3 (every upload)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-gh",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 920
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "GitHub Actions (OIDC) - canary 10% / 5 min + alarm rollback [SPOF-6 mitigated: F4]",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "n-cfn",
+        "type": "serviceNode",
+        "position": {
+          "x": 1800,
+          "y": 1120
+        },
+        "data": {
+          "serviceId": "cloudformation",
+          "label": "CloudFormation (SAM template) - whole stack from code",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "customConfig": {
+            "referenceOnly": true,
+            "note": "Configuration-level service (no request hop drawn); see docs/cost-report.md and architecture/README.md"
+          }
+        }
+      },
+      {
+        "id": "legend",
+        "type": "boundaryNode",
+        "position": {
+          "x": 0,
+          "y": 1440
+        },
+        "data": {
+          "label": "Legend",
+          "boundaryType": "auth",
+          "width": 2200,
+          "height": 260
+        },
+        "style": {
+          "width": 2200,
+          "height": 260
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3
+      },
+      {
+        "id": "leg-0",
+        "type": "boundaryNode",
+        "position": {
+          "x": 20,
+          "y": 1470
+        },
+        "data": {
+          "label": "Walkthrough 1 (start: Student - opens an exam): Route 53 > CloudFront (Delhi) > WAF > API Gateway (JWT) > exam Lambda (cached paper) > DynamoDB (one write per autosave)",
+          "boundaryType": "auth",
+          "width": 2160,
+          "height": 40
+        },
+        "style": {
+          "width": 2160,
+          "height": 40
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0
+      },
+      {
+        "id": "leg-1",
+        "type": "boundaryNode",
+        "position": {
+          "x": 20,
+          "y": 1514
+        },
+        "data": {
+          "label": "Walkthrough 2 (start: Student - uploads): presigned POST straight to S3 > ObjectCreated > SQS (+DLQ) > workers Lambda > SNS tutor email; record written to DynamoDB",
+          "boundaryType": "auth",
+          "width": 2160,
+          "height": 40
+        },
+        "style": {
+          "width": 2160,
+          "height": 40
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0
+      },
+      {
+        "id": "leg-2",
+        "type": "boundaryNode",
+        "position": {
+          "x": 20,
+          "y": 1558
+        },
+        "data": {
+          "label": "AZ failure: fail AZ-A - nothing is placed in a single AZ any more (A2's NAT gateways, Lambda ENIs and endpoint ENIs were removed with the VPC), so no component fails",
+          "boundaryType": "auth",
+          "width": 2160,
+          "height": 40
+        },
+        "style": {
+          "width": 2160,
+          "height": 40
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0
+      },
+      {
+        "id": "leg-3",
+        "type": "boundaryNode",
+        "position": {
+          "x": 20,
+          "y": 1602
+        },
+        "data": {
+          "label": "SPOFs: 1 University IdP (accepted) | 2 console drift (alarmed, F2) | 3 Lambda concurrency (removed, L1-L4) | 4 hot exam item (removed, cache) | 5 table damage (PITR, F1) | 6 bad release (canary, F4) | 7 notifier path (DLQ+alarm, F3) | 8 single region (accepted)",
+          "boundaryType": "auth",
+          "width": 2160,
+          "height": 40
+        },
+        "style": {
+          "width": 2160,
+          "height": 40
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0
+      },
+      {
+        "id": "leg-4",
+        "type": "boundaryNode",
+        "position": {
+          "x": 20,
+          "y": 1646
+        },
+        "data": {
+          "label": "Changes vs A2: no VPC/NAT (O1 -$192/mo) | cache + reserved 200 (load test) | PriceClass_200 (latency T1/T2) | PC only in exam windows (O2 -$112) | Deep Archive (O3 -$32) | IA logs (O5) | alarms (F2, F3) | canary (F4)",
+          "boundaryType": "auth",
+          "width": 2160,
+          "height": 40
+        },
+        "style": {
+          "width": 2160,
+          "height": 40
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "w1-1",
+        "source": "n-student-exam",
+        "target": "n-r53",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "DNS",
+          "stepNumber": 1,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "DNS"
+        }
+      },
+      {
+        "id": "w1-2",
+        "source": "n-r53",
+        "target": "n-cf",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 2,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "alias"
+        }
+      },
+      {
+        "id": "w1-3",
+        "source": "n-cf",
+        "target": "n-waf",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 3,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "inspect"
+        }
+      },
+      {
+        "id": "w1-4",
+        "source": "n-waf",
+        "target": "n-apigw",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 4,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "/api/* (JWT)"
+        }
+      },
+      {
+        "id": "w1-5",
+        "source": "n-apigw",
+        "target": "n-api",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 5,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "invoke"
+        }
+      },
+      {
+        "id": "w1-6",
+        "source": "n-api",
+        "target": "n-ddb",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 6,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "autosave: one 2 KB conditional write"
+        }
+      },
+      {
+        "id": "d-web",
+        "source": "n-cf",
+        "target": "n-s3web",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 8,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "dependency",
+          "label": "app files (OAC)",
+          "traversal": "dependency",
+          "dependencyRequired": false
+        }
+      },
+      {
+        "id": "d-mark",
+        "source": "n-api",
+        "target": "n-sqs-mark",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 9,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "dependency",
+          "label": "submit: marking job (async)",
+          "traversal": "dependency",
+          "dependencyRequired": false
+        }
+      },
+      {
+        "id": "m-1",
+        "source": "n-sqs-mark",
+        "target": "n-worker",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "Message",
+          "stepNumber": 10,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "poll"
+        }
+      },
+      {
+        "id": "d-logs",
+        "source": "n-api",
+        "target": "n-cw",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 11,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "dependency",
+          "label": "logs + metrics",
+          "traversal": "dependency",
+          "dependencyRequired": false
+        }
+      },
+      {
+        "id": "d-alarm",
+        "source": "n-cw",
+        "target": "n-alarm-sns",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 12,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "dependency",
+          "label": "alarms",
+          "traversal": "dependency",
+          "dependencyRequired": false
+        }
+      },
+      {
+        "id": "w2-1",
+        "source": "n-student-upload",
+        "target": "n-s3sub",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "Object access",
+          "stepNumber": 1,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "presigned POST, 40 MB, direct to S3"
+        }
+      },
+      {
+        "id": "w2-2",
+        "source": "n-s3sub",
+        "target": "n-sqs-up",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "Message",
+          "stepNumber": 2,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "ObjectCreated"
+        }
+      },
+      {
+        "id": "w2-3",
+        "source": "n-sqs-up",
+        "target": "n-worker",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "Message",
+          "stepNumber": 3,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "poll (max concurrency 2)"
+        }
+      },
+      {
+        "id": "w2-4",
+        "source": "n-worker",
+        "target": "n-sns",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "Event",
+          "stepNumber": 4,
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 3000,
+          "relationship": "request",
+          "label": "publish: tutor email"
+        }
+      },
+      {
+        "id": "d-rec",
+        "source": "n-worker",
+        "target": "n-ddb",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 6,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "dependency",
+          "label": "submission record",
+          "traversal": "dependency",
+          "dependencyRequired": false
+        }
+      },
+      {
+        "id": "auth-api",
+        "source": "n-api",
+        "target": "n-iam",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 20,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "authorization",
+          "label": "executes as"
+        }
+      },
+      {
+        "id": "auth-worker",
+        "source": "n-worker",
+        "target": "n-iam",
+        "sourceHandle": "right",
+        "targetHandle": "left",
+        "type": "custom",
+        "data": {
+          "protocol": "HTTPS",
+          "stepNumber": 20,
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000,
+          "relationship": "authorization",
+          "label": "executes as"
+        }
+      }
+    ],
+    "scenario": {
+      "id": "A3 - AZ-A failure - walkthrough 1",
+      "name": "A3 - AZ-A failure - walkthrough 1",
+      "method": "PUT",
+      "path": "/api/attempts/42/autosave",
+      "startNodeId": "n-student-exam",
+      "trafficLevel": "normal"
+    },
+    "simulationResult": null,
+    "activeFailures": [
+      {
+        "id": "fail-az-a",
+        "targetResourceId": "AZ-A",
+        "failureType": "az_failure",
+        "severity": "critical",
+        "trigger": "manual",
+        "state": "active",
+        "triggeredAtMs": 0,
+        "reason": "Loss of Availability Zone AZ-A (ap-southeast-1a)",
+        "affectedDependencies": []
+      }
+    ],
+    "activeLabReference": null,
+    "activeChallengeId": null,
+    "challengeResult": null,
+    "appMode": "design",
+    "selectedNodeId": null,
+    "selectedEdgeId": null,
+    "activeStepIndex": null,
+    "playbackSpeed": 1,
+    "highlightTaskFlow": false,
+    "showNaclSideColumn": false,
+    "viewport": null
+  }
+}

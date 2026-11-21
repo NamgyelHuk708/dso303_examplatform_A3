@@ -77,7 +77,7 @@ Standard = last 30 days = 240 GB; Standard-IA = days 30–180 = 1,200 GB; archiv
 | **AWS KMS** | Customer-managed keys | 3 | 3 |
 | | Symmetric requests | 500,000 | 700,000 |
 | **Secrets Manager** | Secrets / API calls | 2 / 50,000 | 2 / 50,000 |
-| **CloudWatch** | Logs ingested, Standard (GB) | 6.5 | 9.1 |
+| **CloudWatch** | Logs ingested, **Infrequent Access** class (GB) (O5) | 6.5 | 9.1 |
 | | Logs stored (GB, 90-day retention) | 20 | 25 |
 | | Alarms (standard) | 10 | 10 |
 | | Dashboards | 1 | 1 |
