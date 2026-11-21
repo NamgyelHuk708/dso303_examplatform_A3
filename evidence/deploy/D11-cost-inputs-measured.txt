@@ -1,0 +1,10 @@
+== A3 cost inputs measured during L4 (2026-11-21T15:25:00Z .. 2026-11-21T15:37:00Z), 70,284 API requests
+DynamoDB ConsumedWriteCapacityUnits: 70266.0
+DynamoDB ConsumedReadCapacityUnits:  2878.0
+CloudWatch Logs IncomingBytes (API log group): 31802929.0
+k6 data_received / data_sent (client side): 22 MB / 12 MB
+-- frontend bucket size (what each page load downloads):
+Total Objects: 2
+   Total Size: 10538
+-- DynamoDB table size now:
+18363	2436252

@@ -1,0 +1,17 @@
+Caller: arn:aws:iam::363242104805:user/NamgyelW   region: ap-southeast-1
+Type DELETE to remove dso303-exam-namgyelw-app and dso303-exam-namgyelw-bootstrap: == 1. App stack
+{
+    "BucketArn": "arn:aws:s3:::dso303-exam-namgyelw-app-submissionsbucket-m32h94blrkp2",
+    "BucketRegion": "ap-southeast-1",
+    "AccessPointAlias": false
+}
+  emptying s3://dso303-exam-namgyelw-app-submissionsbucket-m32h94blrkp2
+{
+    "BucketArn": "arn:aws:s3:::dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu",
+    "BucketRegion": "ap-southeast-1",
+    "AccessPointAlias": false
+}
+  emptying s3://dso303-exam-namgyelw-app-frontendbucket-lktchkcknliu
+  deleting dso303-exam-namgyelw-app (CloudFront makes this take about 5-15 minutes)
+
+Could not connect to the endpoint URL: "https://cloudformation.ap-southeast-1.amazonaws.com/"
