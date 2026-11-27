@@ -10,12 +10,12 @@ The A2 stack was redeployed **from code** to `ap-southeast-1`. It was **load-tes
 
 | Target | Result | Evidence |
 |---|---|---|
-| **Budget: USD 1,000/month averaged over the year** | ✅ **$341.66/month average** (normal month $333.44, exam month $382.77): **34% of budget, $4,099.94 a year, $0.51 per student per year** | [`docs/cost-report.md`](docs/cost-report.md) |
-| **Peak: 3,000 students start one exam within 5 minutes** (~110 req/s) | ✅ **0 failures and 0 throttles at 400 req/s** (3.6× peak); Lambda p99 36 ms, API p99 ≤ 54 ms | [`loadtest/README.md`](loadtest/README.md) |
-| **RPO 5 minutes** | ✅ **RPO 0** in all four failure tests (autosave every 30 s; PITR restores to the second) | [`infra/failure-tests/README.md`](infra/failure-tests/README.md) |
-| **RTO 1 hour** | ✅ Worst measured **25 min 32 s** (PITR restore); API outage 4 s after the fix; bad release rolled back in 46 s | same |
-| **Survives loss of one AZ** | ✅ By design: every component is regional/multi-AZ; no VPC, NAT or instance lives in one AZ | [`architecture/README.md`](architecture/README.md) |
-| **Files kept 5 years** | ✅ Standard → IA (30 d) → Deep Archive (180 d) → delete (1,825 d), priced at year-5 volume | cost report §2 |
+| **Budget: USD 1,000/month averaged over the year** |  **$341.66/month average** (normal month $333.44, exam month $382.77): **34% of budget, $4,099.94 a year, $0.51 per student per year** | [`docs/cost-report.md`](docs/cost-report.md) |
+| **Peak: 3,000 students start one exam within 5 minutes** (~110 req/s) |  **0 failures and 0 throttles at 400 req/s** (3.6× peak); Lambda p99 36 ms, API p99 ≤ 54 ms | [`loadtest/README.md`](loadtest/README.md) |
+| **RPO 5 minutes** |  **RPO 0** in all four failure tests (autosave every 30 s; PITR restores to the second) | [`infra/failure-tests/README.md`](infra/failure-tests/README.md) |
+| **RTO 1 hour** |  Worst measured **25 min 32 s** (PITR restore); API outage 4 s after the fix; bad release rolled back in 46 s | same |
+| **Survives loss of one AZ** |  By design: every component is regional/multi-AZ; no VPC, NAT or instance lives in one AZ | [`architecture/README.md`](architecture/README.md) |
+| **Files kept 5 years** |  Standard → IA (30 d) → Deep Archive (180 d) → delete (1,825 d), priced at year-5 volume | cost report §2 |
 
 **Risks behind the verdict:**
 - The PITR restore time grows with table size, and it was tested on a small table.
